@@ -375,7 +375,7 @@ class enrol_apply_plugin extends enrol_plugin {
                 if(!$this->check_privileges($instance->courseid,$userenrolment->userid)){
                     continue;
                 }
-    
+
 
                 $this->update_user_enrol($instance, $userenrolment->userid, ENROL_APPLY_USER_WAIT);
 
@@ -493,42 +493,45 @@ class enrol_apply_plugin extends enrol_plugin {
                     $content,
                     $manageurl,
                     $instance->courseid);
+                message_send($message);
             }
         }
 
         // Send notification to users with manageapplications in user context
-        $cohortuserstonotify = $this->get_users_from_usercapabilits($userid);
+        if ($this->get_config('notifycohortusers', 1) == 1) {
+            $cohortuserstonotify = $this->get_users_from_usercapabilits($userid);
 
-        if (!empty($cohortuserstonotify)) {
-            $userenrol = $DB->get_record("user_enrolments",array("userid"=>$userid,"enrolid"=>$instance->id));
-            $manageurl = new moodle_url("/enrol/apply/manage.php", array('userenrol' => $userenrol->id));
-            if (!isset($data->applydescription)) {
-                $data->applydescription = '';
-            }
-            $content = $renderer->application_notification_mail_body(
-                $course,
-                $applicant,
-                $manageurl,
-                $data->applydescription,
-                $standarduserfields,
-                $extrauserfields);
-            foreach ($cohortuserstonotify as $user) {
-                $message = new enrol_apply_notification(
-                    $user,
+            if (!empty($cohortuserstonotify)) {
+                $userenrol = $DB->get_record("user_enrolments",array("userid"=>$userid,"enrolid"=>$instance->id));
+                $manageurl = new moodle_url("/enrol/apply/manage.php", array('userenrol' => $userenrol->id));
+                if (!isset($data->applydescription)) {
+                    $data->applydescription = '';
+                }
+                $content = $renderer->application_notification_mail_body(
+                    $course,
                     $applicant,
-                    'application',
-                    get_string('mailtoteacher_suject', 'enrol_apply'),
-                    $content,
                     $manageurl,
-                    $instance->courseid);
-                message_send($message);
+                    $data->applydescription,
+                    $standarduserfields,
+                    $extrauserfields);
+                foreach ($cohortuserstonotify as $user) {
+                    $message = new enrol_apply_notification(
+                        $user,
+                        $applicant,
+                        'application',
+                        get_string('mailtoteacher_suject', 'enrol_apply'),
+                        $content,
+                        $manageurl,
+                        $instance->courseid);
+                    message_send($message);
+                }
+
             }
- 
         }
 
         // Send notification to users with manageapplications in system context?
         $globaluserstonotify = $this->get_notifyglobal_users();
-        
+
         $globaluserstonotify = array_udiff($globaluserstonotify, $courseuserstonotify, function($usera, $userb) {
             return $usera->id == $userb->id ? 0 : -1;
         });
@@ -598,7 +601,7 @@ class enrol_apply_plugin extends enrol_plugin {
     function get_users_from_usercapabilits($userid) {
         global $DB;
         $context = $DB->get_record("context",array("instanceid"=>$userid,"contextlevel"=>CONTEXT_USER));
-        return get_users_by_capability(context::instance_by_id($context->id), 'enrol/apply:manageapplications');  
+        return get_users_by_capability(context::instance_by_id($context->id), 'enrol/apply:manageapplications');
     }
 
     /**

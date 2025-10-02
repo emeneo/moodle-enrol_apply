@@ -54,6 +54,8 @@ $string['notifycoursebased'] = "New enrolment application notification (instance
 $string['notifycoursebased_desc'] = "Default for new instances: Notify everyone who have the 'Manage apply enrolment' capability for the corresponding course (eg. teachers and managers)";
 $string['notifyglobal'] = "New enrolment application notification (global, eg. global managers and admins)";
 $string['notifyglobal_desc'] = "Define who gets notified about new enrolment applications for any course.";
+$string['notifycohortusers'] = 'Notify extra users';
+$string['notifycohortusers_desc'] = 'Notify additional users with „manageapplications” permission.';
 
 $string['messageprovider:application'] = 'Course enrolment application notifications';
 $string['messageprovider:confirmation'] = 'Course enrolment application confirmation notifications';

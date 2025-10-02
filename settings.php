@@ -178,7 +178,8 @@ if ($ADMIN->fulltree) {
 
     // End modification
 
-
+    $settings->add(new admin_setting_configcheckbox('enrol_apply/notifycohortusers',
+        get_string('notifycohortusers', 'enrol_apply'), get_string('notifycohortusers_desc', 'enrol_apply'), 1));
 }
 
 if ($hassiteconfig) { // Needs this condition or there is error on login page.
