@@ -305,7 +305,7 @@ class enrol_apply_plugin extends enrol_plugin {
 
     function check_privileges($courseid,$userid){
         global $DB;
-        //check for sistem privilege
+        //check for system privilege
         $context = context_system::instance();
         if(has_capability('enrol/apply:manageapplications', $context)){
             return true;

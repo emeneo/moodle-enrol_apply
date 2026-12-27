@@ -102,7 +102,7 @@ if ($mform->is_cancelled()) {
         $instance->customint2       = $data->customint2;
         $instance->customint3       = $data->customint3;
         $instance->customint6       = $data->customint6;
-        // Add optionnal commentary zone
+        // Add optional commentary zone
         // customint7 -> select for opt_commentaryzone
         // Start modification
         $instance->customint7       = $data->customint7;

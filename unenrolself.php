@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * User self unenrolment action and user secrity query for the enrol_apply plugin.
+ * User self unenrolment action and user security query for the enrol_apply plugin.
  * The presence of this file plus the capability 'apply:unenrolself'
  * results in a self unenrolment link in the course administration
  * navigation ('Unenrol me from ...').
