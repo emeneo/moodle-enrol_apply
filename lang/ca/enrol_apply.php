@@ -23,7 +23,7 @@
 // The name of your plugin. Displayed on admin menus.
 $string['enrolname'] = 'Inscripció prèvia aprovació';
 $string['pluginname'] = 'Inscripció prèvia aprovació';
-$string['pluginname_desc'] = 'With this plugin users can apply to a course and a teacher have to comfirm before the user gets enroled.';
+$string['pluginname_desc'] = 'With this plugin users can apply to a course and a teacher has to confirm before the user gets enrolled.';
 
 $string['confirmmailsubject'] = 'Assumpte del correu de confirmació';
 $string['confirmmailcontent'] = 'Contingut del correu de confirmació';

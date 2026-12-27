@@ -65,7 +65,7 @@ class enrol_apply_apply_form extends moodleform {
             $comment_title = $instance->customtext2;
         }
 
-        // Optionnal commentary zone
+        // Optional commentary zone
         // Start modification
         if (($instance->customint7) == 1) {
             $mform->addElement('textarea', 'applydescription', $comment_title, 'cols="80"');

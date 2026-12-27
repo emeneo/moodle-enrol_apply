@@ -23,7 +23,7 @@
 // The name of your plugin. Displayed on admin menus.
 $string['enrolname'] = 'Bestätigung der Kurseinschreibung';
 $string['pluginname'] = 'Bestätigung der Kurseinschreibung';
-$string['pluginname_desc'] = 'With this plugin users can apply to a course and a teacher have to comfirm before the user gets enroled.';
+$string['pluginname_desc'] = 'With this plugin users can apply to a course and a teacher has to confirm before the user gets enrolled.';
 
 $string['confirmmailsubject'] = 'E-Mail-Betreff für Bestätigung der Einschreibung';
 $string['confirmmailcontent'] = 'E-Mail für Bestätigung der Einschreibung';

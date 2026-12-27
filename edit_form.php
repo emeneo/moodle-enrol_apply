@@ -129,7 +129,7 @@ class enrol_apply_edit_form extends moodleform {
 
         $mform->addElement('textarea', 'customtext1', get_string('editdescription', 'enrol_apply'));
 
-        // Add checkbox for optionnal commentary zone
+        // Add checkbox for optional commentary zone
         // Start modification
         $options = array(
             1 => get_string('yes'),
